@@ -2,6 +2,7 @@ extends Node
 ## Registers default actions once so gameplay reads InputMap instead of raw scancodes.
 
 var debug_freeze_enemies: bool = false
+var debug_show_enemy_health_bars: bool = false
 
 
 func _ready() -> void:
@@ -14,6 +15,7 @@ func _ready() -> void:
 	_ensure_key_action("reset_paint", KEY_R)
 	_ensure_key_action("pause", KEY_ESCAPE)
 	_ensure_key_action("debug_toggle_enemy_freeze", KEY_P)
+	_ensure_key_action("debug_toggle_enemy_health_bars", KEY_H)
 	var color_keys: Array[Key] = [KEY_1, KEY_2, KEY_3, KEY_4]
 	for i in range(color_keys.size()):
 		_ensure_key_action("color_%d" % (i + 1), color_keys[i])
@@ -22,6 +24,8 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("debug_toggle_enemy_freeze"):
 		debug_freeze_enemies = not debug_freeze_enemies
+	if Input.is_action_just_pressed("debug_toggle_enemy_health_bars"):
+		debug_show_enemy_health_bars = not debug_show_enemy_health_bars
 
 
 func _ensure_key_action(action: StringName, keycode: Key) -> void:

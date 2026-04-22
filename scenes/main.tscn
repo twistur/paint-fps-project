@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3]
+[gd_scene load_steps=22 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1_player"]
 [ext_resource type="Script" path="res://scripts/hud.gd" id="2_hud"]
@@ -29,6 +29,12 @@ albedo_color = Color(0.65, 0.2, 1, 1)
 emission_enabled = true
 emission = Color(0.25, 0.05, 0.35, 1)
 
+[sub_resource type="StandardMaterial3D" id="Mat_door_outline"]
+shading_mode = 2
+albedo_color = Color(0.75, 0.35, 1, 1)
+emission_enabled = true
+emission = Color(0.4, 0.1, 0.55, 1)
+
 [sub_resource type="BoxMesh" id="BoxMesh_unit"]
 size = Vector3(1, 1, 1)
 
@@ -49,6 +55,9 @@ size = Vector3(3.0, 3.4, 0.4)
 
 [sub_resource type="BoxShape3D" id="Shape_exit_trigger"]
 size = Vector3(2.4, 2.4, 2.0)
+
+[sub_resource type="BoxShape3D" id="Shape_exit_trigger_world"]
+size = Vector3(2.6, 2.4, 3.0)
 
 [node name="Main" type="Node3D"]
 
@@ -167,7 +176,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -2)
 paint_color = 3
 
 [node name="Stairs_to_L2" type="StaticBody3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 0.8, 0)
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 9.6, 0.8, 0)
 collision_layer = 1
 collision_mask = 0
 script = ExtResource("5_stairs")
@@ -182,13 +191,19 @@ shape = SubResource("Shape_door")
 
 [node name="animation_player" type="AnimationPlayer" parent="Stairs_to_L2"]
 
-[node name="ExitTrigger" type="Area3D" parent="Stairs_to_L2"]
+[node name="ExitTriggerArea" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.1, 1.2, 0)
 collision_layer = 0
 collision_mask = 4
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Stairs_to_L2/ExitTrigger"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, -1.2)
-shape = SubResource("Shape_exit_trigger")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ExitTriggerArea"]
+shape = SubResource("Shape_exit_trigger_world")
+
+[node name="DoorGuideOutline" type="MeshInstance3D" parent="."]
+visible = false
+transform = Transform3D(0.08, 0, 0, 0, 2.9, 0, 0, 0, 2.3, 9.25, 1.4, 0)
+mesh = SubResource("BoxMesh_unit")
+surface_material_override/0 = SubResource("Mat_door_outline")
 
 [node name="CastleShieldPuzzle" type="Node" parent="."]
 script = ExtResource("6_puzzle")

@@ -43,6 +43,46 @@ This document records the implementation process, key decisions, major updates, 
   - game clear label on boss defeat
 - Updated README with current prototype flow and testing instructions.
 
+### 2026-04-20 — v0.1.4-level1-transition-fix
+
+- Fixed Level 1 -> Level 2 transition not firing after puzzle completion.
+- Root cause: transition `Area3D` was parented to the moving door and moved upward with it.
+- Moved transition trigger to world/root (`ExitTriggerArea`) and updated `stairs_to_l2.gd` to use an exported trigger path.
+- Result: player can reliably enter trigger zone after stairs open.
+- Additional fix: deferred scene transition call from trigger callback to avoid physics callback removal errors.
+
+### 2026-04-20 — v0.1.5-door-placement-and-audio-reliability
+
+- Repositioned Level 1 door onto the east wall to read like an actual wall doorway instead of a floating center object.
+- Moved exit trigger area to align with the wall doorway position.
+- Improved door chord reliability:
+  - switched from positional `AudioStreamPlayer3D` to non-positional `AudioStreamPlayer`
+  - added playback retry defer when generator playback is not ready yet
+  - set explicit output volume for clearer feedback
+
+### 2026-04-20 — v0.1.6-enemy-collision-controls-and-hit-feedback
+
+- Fixed enemies clipping through walls by ensuring enemy collision mask includes wall layer.
+- Added enemy-to-enemy collision participation so they no longer pass through each other.
+- Reduced enemy base movement speed by 50% (`2.5` -> `1.25`).
+- Improved color switching reliability to one key press by handling color selection in `_unhandled_input`.
+- Added door pass-through visual guidance: purple outline reveal when Level 1 door opens.
+- Added debug health bar toggle (`H`) for enemies.
+- Added staccato enemy hit audio tiers:
+  - weak damage: flatter, quieter hit
+  - normal matching-color damage: color-tinted pitch, moderate volume
+  - strong damage: brighter, higher-pitched ping
+
+### 2026-04-20 — v0.1.7-level2-miniboss-projectiles-and-level3-chords
+
+- Adjusted Level 1 doorway guide mesh depth/offset to avoid wall-plane z-fighting flicker.
+- Added Level 2 miniboss ranged attack:
+  - slow, dodgeable paint projectiles aimed at player
+  - periodic fire cadence for readable telegraphing
+- Added Level 3 crown sequence logic:
+  - if crown spots are painted `R Y B R Y B`, play 4 held chords (1s each):
+    - C major -> F major -> G major -> C major
+
 ## Entry Template (use for all future updates)
 
 Copy this template for each new change batch:

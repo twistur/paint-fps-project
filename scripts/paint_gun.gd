@@ -43,15 +43,25 @@ func _physics_process(_delta: float) -> void:
 	var player: CharacterBody3D = _find_player()
 	if player and player.is_paused():
 		return
-	for i in range(PAINT_COLORS.size()):
-		if Input.is_action_just_pressed("color_%d" % (i + 1)):
-			_color_index = i
 	if Input.is_action_just_pressed("reset_paint"):
 		_clear_decals()
 	if Input.is_action_just_pressed("paint"):
 		_fire_projectile()
 		_try_paint()
 		_play_shot_note()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and not event.pressed:
+		return
+	var player: CharacterBody3D = _find_player()
+	if player and player.is_paused():
+		return
+	for i in range(PAINT_COLORS.size()):
+		if event.is_action_pressed("color_%d" % (i + 1)):
+			_color_index = i
+			get_viewport().set_input_as_handled()
+			return
 
 
 func _find_player() -> CharacterBody3D:

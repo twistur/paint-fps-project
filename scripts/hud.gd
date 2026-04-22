@@ -8,7 +8,7 @@ func _process(_delta: float) -> void:
 	var gun: Node = _find_paint_gun()
 	if gun:
 		_swatch.color = gun.get_active_color()
-	_version.text = "v%s — WASD move · Space jump · LMB paint · 1-4 color · R reset · P freeze enemies · Esc pause" % ProjectSettings.get_setting("application/config/version", "0.0.0")
+	_version.text = "v%s — WASD move · Space jump · LMB paint · 1-4 color · R reset · P freeze enemies · H hp bars · Esc pause" % ProjectSettings.get_setting("application/config/version", "0.0.0")
 
 
 func _find_paint_gun() -> Node:

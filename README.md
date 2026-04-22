@@ -7,9 +7,13 @@ This README captures the current playable workflow for the blockout/prototype ve
 - Core gameplay is color-based FPS shooting with paint projectiles and paintable puzzle surfaces.
 - Enemy behavior includes `CHASE` and `FLEE` states based on the current paint RPS matchup.
 - Debug control: press `P` to pause/resume enemy movement during tests.
+- Debug control: press `H` to toggle enemy health bars.
 - Audio feedback:
   - shot notes map to paint colors (C, G, high C)
   - door opening plays a triad chord (C + G + high C)
+  - enemy hit responses vary by damage strength (weak/normal/strong staccato tiers)
+- Level 2 miniboss now fires slow dodgeable paint projectiles.
+- Level 3 crown sequence `R Y B R Y B` triggers a 4-chord progression (C, F, G, C).
 - Historical build record and versioned updates:
   - see [`docs/development_history.md`](docs/development_history.md)
 
@@ -49,7 +53,7 @@ Minimal **Godot 4** first-person prototype: one room, **WASD** movement, mouse l
   - unlocks `Stairs_to_L2`
 - `res://scenes/level_2.tscn` = **Level 2: Grand Gallery**
   - 5 enemies
-  - 4-piece Compass Rose floor puzzle
+  - 4-piece Compass Rose floor puzzle - R, Y, B, R (N/E/S/W)
   - on puzzle complete: spawns miniboss; on miniboss defeat: drops L3 key
   - pick up key to transition to Level 3
 - `res://scenes/level_3.tscn` = **Level 3: Throne Room**
