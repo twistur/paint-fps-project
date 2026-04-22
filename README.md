@@ -14,6 +14,7 @@ This README captures the current playable workflow for the blockout/prototype ve
   - enemy hit responses vary by damage strength (weak/normal/strong staccato tiers)
 - Level 2 miniboss now fires slow dodgeable paint projectiles.
 - Level 3 crown sequence `R Y B R Y B` triggers a 4-chord progression (C, F, G, C).
+- Puzzle panes now show small target-color hint markers to make debug playthroughs easier.
 - Historical build record and versioned updates:
   - see [`docs/development_history.md`](docs/development_history.md)
 
@@ -60,6 +61,7 @@ Minimal **Godot 4** first-person prototype: one room, **WASD** movement, mouse l
   - open hall + 6-piece Crown puzzle scaffold
   - boss color shifts every 8s
   - boss defeat shows Game Clear label
+  - 6-piece wall puzzle - R, Y, B, R, Y, B
 
 ## Project layout
 

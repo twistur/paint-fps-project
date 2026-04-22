@@ -101,5 +101,7 @@ func _on_exit_trigger_body_entered(body: Node) -> void:
 		return
 	if body is CharacterBody3D:
 		call_deferred("_go_to_next_scene")
+
+
 func _go_to_next_scene() -> void:
 	get_tree().change_scene_to_file(next_scene_path)

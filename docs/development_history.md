@@ -83,6 +83,22 @@ This document records the implementation process, key decisions, major updates, 
   - if crown spots are painted `R Y B R Y B`, play 4 held chords (1s each):
     - C major -> F major -> G major -> C major
 
+### 2026-04-20 — v0.1.8-target-color-hints-on-puzzle-panes
+
+- Added built-in target-color hint markers to `PaintableSurface` instances.
+- Puzzle panes now display a small emissive color marker representing their `target_color`.
+- Intended for easier debug playthroughs and onboarding (players can see required pane color directly).
+
+### 2026-04-20 — v0.1.9-parser-cleanup-hotfix
+
+- Fixed parser typo in `stairs_to_l2.gd` (`for` loop misspelled in chord generation).
+- Added spacing cleanup before `_go_to_next_scene()` declaration for readability/stability.
+
+### 2026-04-20 — v0.1.10-level2-puzzle-complete-chord
+
+- Added the same puzzle-complete chord cue used in Level 1 to Level 2 Compass Rose completion.
+- Chord now plays when Level 2 puzzle is solved, immediately before miniboss spawn.
+
 ## Entry Template (use for all future updates)
 
 Copy this template for each new change batch:

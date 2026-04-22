@@ -63,8 +63,9 @@ func _physics_process(delta: float) -> void:
 		enemy_state = Global.EnemyState.CHASE
 		velocity = Vector3(dir.x * move_speed, velocity.y, dir.z * move_speed)
 	# Mild damping reduces jitter when enemies push into each other.
-	velocity.x = move_toward(velocity.x, 0.0, delta * 0.1) if dir == Vector3.ZERO else velocity.x
-	velocity.z = move_toward(velocity.z, 0.0, delta * 0.1) if dir == Vector3.ZERO else velocity.z
+	if dir == Vector3.ZERO:
+		velocity.x = move_toward(velocity.x, 0.0, delta * 0.1)
+		velocity.z = move_toward(velocity.z, 0.0, delta * 0.1)
 	move_and_slide()
 
 
