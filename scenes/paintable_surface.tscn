@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/paintable_surface.gd" id="1_paintable_surface"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_surface"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_surface"]
+size = Vector3(1, 1, 1)
+
+[node name="PaintableSurface" type="StaticBody3D"]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_paintable_surface")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_surface")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_surface")

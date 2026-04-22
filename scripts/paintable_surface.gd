@@ -1,0 +1,57 @@
+class_name PaintableSurface
+extends StaticBody3D
+
+signal color_updated(surface: PaintableSurface, current_color: Global.PaintColor, is_match: bool)
+
+@export var target_color: Global.PaintColor = Global.PaintColor.NONE
+@export var current_color: Global.PaintColor = Global.PaintColor.NONE
+
+@export var color_none: Color = Color("#d9dce2")
+@export var color_red: Color = Color("#e53935")
+@export var color_yellow: Color = Color("#fdd835")
+@export var color_blue: Color = Color("#1e88e5")
+
+@onready var _mesh: MeshInstance3D = get_node_or_null("MeshInstance3D")
+
+
+func _ready() -> void:
+	add_to_group("puzzle_pieces")
+	_apply_visual_color()
+
+
+## Projectile compatibility: paint projectiles call take_damage when present.
+func take_damage(_amount: float, incoming_color: Global.PaintColor) -> void:
+	apply_paint(incoming_color)
+
+
+func apply_paint(incoming_color: Global.PaintColor) -> void:
+	current_color = incoming_color
+	_apply_visual_color()
+	color_updated.emit(self, current_color, is_target_matched())
+
+
+func is_target_matched() -> bool:
+	if target_color == Global.PaintColor.NONE:
+		return true
+	return current_color == target_color
+
+
+func _apply_visual_color() -> void:
+	if _mesh == null:
+		return
+	var mat: StandardMaterial3D = StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.albedo_color = _color_for(current_color)
+	_mesh.material_override = mat
+
+
+func _color_for(paint: Global.PaintColor) -> Color:
+	match paint:
+		Global.PaintColor.RED:
+			return color_red
+		Global.PaintColor.YELLOW:
+			return color_yellow
+		Global.PaintColor.BLUE:
+			return color_blue
+		_:
+			return color_none
